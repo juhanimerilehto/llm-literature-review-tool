@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Systematic Literature Review</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">¶</div>
+          Systematic Literature Review
+        </div>
+        <span class="quiet" id="status" role="status">Starting…</span>
+        <button hidden id="stop">Stop</button>
+        <button hidden id="lang">FI</button>
+      </div>
+    </header>
+    <main class="stack">
+      <div class="between">
+        <div>
+          <div class="label">Full-text review &nbsp; / &nbsp; Evidence</div>
+          <h1>Review desk</h1>
+        </div>
+        <div class="row">
+          <button id="new">Review settings</button>
+          <button id="save">Save session</button>
+          <button id="exports" class="primary">Export ↗</button>
+        </div>
+      </div>
+      <section class="panel stack" id="settings" hidden>
+        <div class="row">
+          <input
+            class="grow"
+            id="path"
+            aria-label="PDF folder"
+            placeholder="Local PDF folder · blank uses ten reference papers"
+          />
+          <select id="preset" aria-label="Review preset">
+            <option value="energy">Electricity markets</option>
+            <option value="health">Physical activity · older adults</option>
+            <option value="organization">Finnish organizations</option>
+          </select>
+        </div>
+        <div class="row">
+          <input
+            id="question"
+            aria-label="Review question"
+            class="grow"
+            placeholder="Research question or key phrase"
+          />
+          <button id="review" class="primary">Screen papers</button>
+          <label class="button" for="restore" tabindex="0">Restore session</label>
+          <input id="restore" type="file" accept=".json" hidden />
+        </div>
+      </section>
+      <div id="outbar" class="row" hidden>
+        <input
+          id="out"
+          class="grow"
+          aria-label="New output folder"
+          placeholder="New export folder"
+        />
+        <button id="write">Write review files</button>
+        <small id="notice" class="break"></small>
+      </div>
+      <div class="between">
+        <div class="row">
+          <button id="reader" class="selected">Reader</button>
+          <button id="matrix">Evidence matrix</button>
+          <span class="minor" id="summary"></span>
+        </div>
+        <details id="cautions">
+          <summary>Comparison checks</summary>
+          <div id="notes"></div>
+        </details>
+      </div>
+      <div id="table" class="panel scroll" hidden></div>
+      <div class="desk" id="desk">
+        <aside class="panel">
+          <div class="label">Screening queue</div>
+          <input id="search" placeholder="Filter papers…" aria-label="Filter papers" />
+          <div id="papers" class="scroll"></div>
+        </aside>
+        <section class="stack panel">
+          <div>
+            <div class="between">
+              <div class="label" id="file"></div>
+              <small id="pageCount"></small>
+            </div>
+            <h2 id="paper">Opening collection…</h2>
+          </div>
+          <details>
+            <summary>Other matches for the question</summary>
+            <div id="alternatives" class="stack"></div>
+          </details>
+          <div id="fields" class="stack"></div>
+          <small>These are candidate passages. Inspect the PDF before accepting evidence.</small>
+          <div class="stack">
+            <label>
+              Screening decision
+              <select id="decision">
+                <option value="pending">Pending</option>
+                <option value="include">Include</option>
+                <option value="exclude">Exclude</option>
+              </select>
+            </label>
+            <textarea
+              rows="2"
+              id="reason"
+              placeholder="Reason or review notes"
+              aria-label="Reason or review notes"
+            ></textarea>
+            <button id="record" class="primary">Record decision</button>
+          </div>
+        </section>
+        <section class="stack panel" id="viewer">
+          <div class="between">
+            <button id="prev" aria-label="Previous page">←</button>
+            <strong id="pg">Source page</strong>
+            <button id="next" aria-label="Next page">→</button>
+            <button id="zoom">Enlarge</button>
+          </div>
+          <div id="source" class="scroll">
+            <img id="image" alt="Source PDF page with matched evidence" hidden />
+          </div>
+          <span id="match" class="minor"></span>
+          <details>
+            <summary>Page text</summary>
+            <p id="text"></p>
+            <label>
+              Choose an exact excerpt from this page for the selected field
+              <textarea id="custom" style="width: 100%" rows="3"></textarea>
+            </label>
+            <button id="replace">Verify and replace field</button>
+          </details>
+        </section>
+      </div>
+    </main>
+    <div id="error" class="note between" role="alert" hidden>
+      <span class="grow" id="message"></span>
+      <button id="dismiss">OK</button>
+    </div>
+    <script src="/shared.js"></script>
+    <script src="/ui.js"></script>
+  </body>
+</html>

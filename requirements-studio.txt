@@ -1,0 +1,2 @@
+PyMuPDF==1.22.3
+openpyxl==3.0.10

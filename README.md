@@ -1,3 +1,17 @@
+# Systematic Literature Review
+
+Inspect exact passages from research PDFs alongside candidate fields. Screen papers and record exclusions. Use the evidence matrix to inspect whether papers are comparable.
+
+[Start with the current release](STUDIO.md#first-run-from-github) · [Validation](STUDIO.md#evidence-and-limits) · [Plan](PLAN.md)
+
+![Preview](docs/preview.png)
+
+---
+
+## Historical documentation
+
+The material below describes the original project. Use [the current guide](STUDIO.md) for the local edition.
+
 # PDF Analysis Tool for Systematic Literature Review
 
 **Version 1.0**
